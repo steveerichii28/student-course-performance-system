@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+  <title id="title">Student Course Performance System entity relationship diagram</title>
+  <desc id="desc">Students enroll in courses. Courses have assessments. Enrollments and assessments connect through marks. Users manage the system, and grade scale stores percentage bands.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f8fc}.entity{fill:#fff;stroke:#cbd8e8;stroke-width:2;rx:12}.head{fill:#10233f;rx:12}.title{font:700 18px Arial;fill:#fff}.field{font:14px Arial;fill:#31445f}.relation{stroke:#5685c5;stroke-width:2;fill:none}.label{font:12px Arial;fill:#536c8d}.key{font-weight:bold;fill:#2164bd}
+    </style>
+  </defs>
+  <rect class="bg" width="1180" height="760"/>
+  <g transform="translate(40 65)">
+    <rect class="entity" width="250" height="200"/><path class="head" d="M12 0h226a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">students</text>
+    <text class="field key" x="18" y="76">PK student_id</text><text class="field" x="18" y="104">name</text><text class="field" x="18" y="132">email (unique)</text><text class="field" x="18" y="160">department, semester</text><text class="field" x="18" y="186">created_at</text>
+  </g>
+  <g transform="translate(450 65)">
+    <rect class="entity" width="260" height="172"/><path class="head" d="M12 0h236a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">enrollments</text>
+    <text class="field key" x="18" y="76">PK enrollment_id</text><text class="field key" x="18" y="104">FK student_id</text><text class="field key" x="18" y="132">FK course_id</text><text class="field" x="18" y="158">UNIQUE (student_id, course_id)</text>
+  </g>
+  <g transform="translate(870 65)">
+    <rect class="entity" width="260" height="200"/><path class="head" d="M12 0h236a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">courses</text>
+    <text class="field key" x="18" y="76">PK course_id</text><text class="field" x="18" y="104">course_code (unique)</text><text class="field" x="18" y="132">course_name</text><text class="field" x="18" y="160">credits</text>
+  </g>
+  <g transform="translate(450 355)">
+    <rect class="entity" width="260" height="200"/><path class="head" d="M12 0h236a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">marks</text>
+    <text class="field key" x="18" y="76">PK mark_id</text><text class="field key" x="18" y="104">FK enrollment_id</text><text class="field key" x="18" y="132">FK assessment_id</text><text class="field" x="18" y="160">obtained_marks</text><text class="field" x="18" y="186">UNIQUE enrollment + assessment</text>
+  </g>
+  <g transform="translate(870 355)">
+    <rect class="entity" width="260" height="200"/><path class="head" d="M12 0h236a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">assessments</text>
+    <text class="field key" x="18" y="76">PK assessment_id</text><text class="field key" x="18" y="104">FK course_id</text><text class="field" x="18" y="132">assessment_name, type</text><text class="field" x="18" y="160">max_marks</text>
+  </g>
+  <g transform="translate(40 405)">
+    <rect class="entity" width="250" height="150"/><path class="head" d="M12 0h226a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">grade_scale</text>
+    <text class="field key" x="18" y="76">PK grade_id</text><text class="field" x="18" y="104">min_percentage, max_percentage</text><text class="field" x="18" y="132">grade (unique)</text>
+  </g>
+  <g transform="translate(40 610)">
+    <rect class="entity" width="250" height="118"/><path class="head" d="M12 0h226a12 12 0 0 1 12 12v35H0V12A12 12 0 0 1 12 0z"/><text class="title" x="18" y="30">users</text>
+    <text class="field key" x="18" y="76">PK user_id</text><text class="field" x="18" y="104">username, password_hash, role</text>
+  </g>
+  <path class="relation" d="M290 150H450"/><text class="label" x="335" y="140">1 : many</text>
+  <path class="relation" d="M710 150H870"/><text class="label" x="754" y="140">many : 1</text>
+  <path class="relation" d="M580 237V355"/><text class="label" x="590" y="300">1 : many</text>
+  <path class="relation" d="M1000 265V305H710V455"/><text class="label" x="814" y="297">1 : many</text>
+  <path class="relation" d="M710 455H870"/><text class="label" x="756" y="445">many : 1</text>
+</svg>
